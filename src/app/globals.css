@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  /* Surfaces */
+  --color-obsidian: #070709;
+  --color-surface-dark: #111115;
+  --color-sheet-light: #F7F7F5;
+  --color-surface-light: #FFFFFF;
+
+  /* Surgical Accents */
+  --color-accent-primary: #7C3AED;
+  --color-accent-glow: #C084FC;
+  --color-accent-rim: #38BDF8;
+
+  /* Ink & Structural Hairlines */
+  --color-ink-light: #F8FAFC;
+  --color-ink-muted: #A1A1AA;
+  --color-ink-dark: #070709;
+  --color-ink-dark-muted: #52525B;
+  --color-border-dark: rgba(255, 255, 255, 0.14);
+  --color-border-dark-strong: rgba(255, 255, 255, 0.24);
+  --color-border-light: rgba(7, 7, 9, 0.12);
+
+  /* Typography */
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Radii & Sheet Tokens */
+  --radius-sheet: 2.25rem;
+  --radius-sheet-lg: 3.5rem;
+  --radius-card: 1.75rem;
+  --radius-media: 1.125rem;
+  --radius-pill: 9999px;
+
+  /* Executive Easing Tokens */
+  --ease-executive: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian);
+    color: var(--color-ink-light);
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-ink-light);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-primary);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-glow);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial Display Treatments */
+.display-sheen {
+  background: linear-gradient(180deg, #ffffff 18%, #9ca3af 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.display-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.65);
+}
+
+/* Masked Subtle Gradient Border (Dark Surface) */
+.gradient-border-mask {
+  position: relative;
+}
+
+.gradient-border-mask::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.34),
+    rgba(192, 132, 252, 0.42) 45%,
+    rgba(56, 189, 248, 0.2) 75%,
+    rgba(255, 255, 255, 0.08)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Measured Vertical Container Guides */
+.container-guides {
+  position: relative;
+}
+
+.container-guides::before,
+.container-guides::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container-guides::before {
+  left: max(1.25rem, calc((100% - 1440px) / 2 + 1.25rem));
+}
+
+.container-guides::after {
+  right: max(1.25rem, calc((100% - 1440px) / 2 + 1.25rem));
+}
+
+@media (min-width: 768px) {
+  .container-guides::before {
+    left: max(3.5rem, calc((100% - 1440px) / 2 + 3.5rem));
+  }
+
+  .container-guides::after {
+    right: max(3.5rem, calc((100% - 1440px) / 2 + 3.5rem));
+  }
+}
+
+/* Rising Architectural Sheets */
+.sheet-light {
+  background-color: var(--color-sheet-light);
+  color: var(--color-ink-dark);
+  border-top-left-radius: var(--radius-sheet);
+  border-top-right-radius: var(--radius-sheet);
+}
+
+.sheet-dark {
+  background-color: var(--color-obsidian);
+  color: var(--color-ink-light);
+  border-top-left-radius: var(--radius-sheet);
+  border-top-right-radius: var(--radius-sheet);
+}
+
+@media (min-width: 768px) {
+  .sheet-light,
+  .sheet-dark {
+    border-top-left-radius: var(--radius-sheet-lg);
+    border-top-right-radius: var(--radius-sheet-lg);
+  }
+}
+
+/* GPU-Composited Infinite Marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll var(--marquee-duration, 36s) linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse var(--marquee-duration, 40s) linear infinite;
+}
+
+.marquee-group:hover .animate-marquee,
+.marquee-group:hover .animate-marquee-reverse,
+.marquee-group:focus-within .animate-marquee,
+.marquee-group:focus-within .animate-marquee-reverse,
+.marquee-group[data-paused="true"] .animate-marquee,
+.marquee-group[data-paused="true"] .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Native React 19 View Transitions (~0.4s executive glide over Obsidian background) */
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vt-slide-in {
+  from {
+    transform: translate3d(var(--vt-offset, 32px), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+  background-color: var(--color-obsidian);
+}
+
+::view-transition-old(.nav-forward) {
+  --vt-offset: -28px;
+  animation:
+    160ms cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in reverse,
+    380ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-in reverse;
+}
+
+::view-transition-new(.nav-forward) {
+  --vt-offset: 28px;
+  animation:
+    260ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both vt-fade-in,
+    400ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-in;
+}
+
+::view-transition-old(.nav-back) {
+  --vt-offset: 28px;
+  animation:
+    160ms cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in reverse,
+    380ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-in reverse;
+}
+
+::view-transition-new(.nav-back) {
+  --vt-offset: -28px;
+  animation:
+    260ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both vt-fade-in,
+    400ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-in;
+}
+
+::view-transition-old(.nav-crossfade) {
+  animation: 180ms cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in reverse;
+}
+
+::view-transition-new(.nav-crossfade) {
+  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both vt-fade-in;
+}
+
+@supports not (view-transition-name: none) {
+  @keyframes route-enter-fallback {
+    from {
+      opacity: 0.96;
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .route-enter-fallback {
+    animation: route-enter-fallback 380ms var(--ease-executive) both;
+  }
+}
